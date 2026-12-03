@@ -1,0 +1,38 @@
+services:
+  laravel:
+    build:
+      context: ./laravel
+      dockerfile: Dockerfile
+    ports:
+      - "8001:8000"
+    restart: unless-stopped
+
+  laravel-rust:
+    build:
+      context: ./laravel-rust
+      dockerfile: Dockerfile
+    ports:
+      - "8002:8000"
+    restart: unless-stopped
+
+  caramel:
+    build:
+      context: ./caramel
+      dockerfile: Dockerfile
+    ports:
+      - "8003:8000"
+    restart: unless-stopped
+
+  wrk:
+    build:
+      context: ./wrk
+      dockerfile: Dockerfile
+    network_mode: host
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    depends_on:
+      - laravel
+      - laravel-rust
+      - caramel
+    profiles:
+      - benchmark
