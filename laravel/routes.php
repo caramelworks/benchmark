@@ -2,7 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 
-Route::get('/benchmark', function () {
+Route::get('/api/benchmark', function () {
     return response()->json([
         'status' => 'ok',
         'message' => 'Benchmark response from Laravel PHP',

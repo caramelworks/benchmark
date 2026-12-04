@@ -16,6 +16,7 @@ struct Metadata {
     page: u32,
     per_page: u32,
     framework: &'static str,
+    timestamp: String,
 }
 
 #[derive(Serialize)]
@@ -32,7 +33,7 @@ struct BenchmarkResponse {
 }
 
 pub fn routes(route: &mut Router) {
-    route.get("/benchmark", benchmark);
+    route.get("/api/benchmark", benchmark);
 }
 
 async fn benchmark() -> Json<BenchmarkResponse> {
@@ -55,6 +56,7 @@ async fn benchmark() -> Json<BenchmarkResponse> {
                 page: 1,
                 per_page: 10,
                 framework: "Laravel Rust",
+                timestamp: chrono::Utc::now().to_rfc3339(),
             },
         },
     })
